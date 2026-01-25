@@ -1,8 +1,6 @@
 import unittest
 
-from textnode import TextNode, TextType, text_node_to_html_node, split_nodes_delimiter
-
-
+from textnode import TextNode, TextType, text_node_to_html_node
 
 class TestTextNode(unittest.TestCase):
     def test_eq(self):
@@ -42,29 +40,4 @@ class TestTextNode(unittest.TestCase):
         with self.assertRaises(Exception):
            node.text_node_to_html_Node()
 
-    def test_split_mixed_text_and_non(self):
-        text_node = TextNode("plain and `code`", TextType.TEXT)
-        non_text_node = TextNode("already bold", TextType.BOLD)
-        nodes = [text_node, non_text_node]
-        new_nodes = split_nodes_delimiter(nodes, "`", TextType.CODE)
-        assert len(new_nodes) == 3
-
-        assert new_nodes[0].text == "plain and "
-        assert new_nodes[0].text_type == TextType.TEXT
-
-        assert new_nodes[1].text == "code"
-        assert new_nodes[1].text_type == TextType.CODE
-
-        assert new_nodes[2].text == "already bold"
-        assert new_nodes[2].text_type == TextType.BOLD
-
-    def test_split_unmatched(self):
-        node = TextNode("this has **no closing", TextType.TEXT)
-        with self.assertRaises(ValueError):
-            split_nodes_delimiter([node], "**", TextType.BOLD)
-
-
-if __name__ == "__main__":
-
-
-    unittest.main()
+    

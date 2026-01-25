@@ -44,24 +44,3 @@ def text_node_to_html_node(text_node):
 
     raise Exception(f"Invalid type: {t}")
 
-def split_nodes_delimiter(old_nodes, delimiter, text_type):
-    new_nodes = []
-    for node in old_nodes:
-        if node.text_type != TextType.TEXT:
-            new_nodes.append(node)
-            continue
-
-        parts = node.text.split(delimiter)
-        if len(parts) % 2 == 0:
-            raise ValueError(f"Invalid: unmatched {delimiter}")
-        
-        temp = []
-        for i, part in enumerate(parts):
-            if i % 2 == 0:
-                if part:
-                    temp.append(TextNode(part, TextType.TEXT))
-            else:
-                if part:
-                    temp.append(TextNode(part, text_type))
-        new_nodes.extend(temp)
-    return new_nodes
